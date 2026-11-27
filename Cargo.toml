@@ -1,0 +1,83 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/xhair-core",
+    "crates/xhair-render",
+    "crates/xhair-platform",
+    "crates/xhair-community",
+    "crates/xhair-app",
+    "crates/xhair-cli",
+]
+default-members = [
+    "crates/xhair-core",
+    "crates/xhair-render",
+    "crates/xhair-community",
+    "crates/xhair-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.90"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/ybreakless/x-hair"
+authors = ["X-Hair Contributors"]
+
+[workspace.dependencies]
+xhair-core = { path = "crates/xhair-core" }
+xhair-render = { path = "crates/xhair-render" }
+xhair-platform = { path = "crates/xhair-platform" }
+xhair-community = { path = "crates/xhair-community" }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+flate2 = "1"
+base64 = "0.22"
+directories = "6"
+thiserror = "2"
+regex = "1"
+tiny-skia = "0.11"
+image = { version = "0.25", default-features = false, features = ["png"] }
+usvg = { version = "0.42", default-features = false }
+resvg = { version = "0.42", default-features = false }
+crossbeam-channel = "0.5"
+parking_lot = "0.12"
+sha2 = "0.10"
+ureq = { version = "2.12", features = ["json"] }
+percent-encoding = "2"
+libc = "0.2"
+x11rb = { version = "0.13", features = ["allow-unsafe-code", "shape", "xfixes"] }
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["client"] }
+wayland-protocols-wlr = { version = "0.3", features = ["client"] }
+evdev = "0.13"
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Threading",
+    "Win32_UI_Accessibility",
+    "Win32_UI_Input",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_SystemInformation",
+    "Win32_System_Registry",
+    "Win32_UI_HiDpi",
+    "Win32_Graphics_Dwm",
+    "Win32_System_Console",
+] }
+eframe = { version = "0.37", default-features = false, features = ["glow", "default_fonts", "wayland", "x11"] }
+tray-icon = { version = "0.25", default-features = false, features = ["libappindicator"] }
+muda = { version = "0.20", default-features = false }
+gtk = "0.18"
+fs2 = "0.4"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

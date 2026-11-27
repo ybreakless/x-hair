@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://x-hair.github.io/schema/crosshair.schema.json",
+  "title": "X-Hair Crosshair",
+  "description": "A portable X-Hair crosshair specification.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "author",
+    "game",
+    "category",
+    "tags",
+    "canvas_size",
+    "offset_x",
+    "offset_y",
+    "global_opacity",
+    "layers"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "minLength": 2,
+      "maxLength": 64
+    },
+    "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "author": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "game": {
+      "enum": [
+        "valorant",
+        "cs2",
+        "fortnite",
+        "apex",
+        "warzone",
+        "r6-siege",
+        "overwatch-2",
+        "universal"
+      ]
+    },
+    "category": {
+      "enum": [
+        "pro",
+        "tactical-shotgun",
+        "tactical-sniper",
+        "tactical-ar",
+        "tactical-smg",
+        "community"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "maxItems": 10,
+      "items": { "type": "string", "minLength": 1, "maxLength": 24 }
+    },
+    "canvas_size": { "type": "integer", "minimum": 16, "maximum": 256 },
+    "offset_x": { "type": "integer", "minimum": -150, "maximum": 150 },
+    "offset_y": { "type": "integer", "minimum": -150, "maximum": 150 },
+    "global_opacity": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "layers": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": { "oneOf": [
+        { "$ref": "#/$defs/lines" },
+        { "$ref": "#/$defs/centerDot" },
+        { "$ref": "#/$defs/circleRing" },
+        { "$ref": "#/$defs/brackets" },
+        { "$ref": "#/$defs/diagonalX" },
+        { "$ref": "#/$defs/customImage" }
+      ] }
+    },
+    "bloom": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["trigger_ms", "max_scale", "expand_px", "fade_ms"],
+          "properties": {
+            "trigger_ms": { "type": "integer", "minimum": 0, "maximum": 2000 },
+            "max_scale": { "type": "number", "minimum": 1.0, "maximum": 4.0 },
+            "expand_px": { "type": "number", "minimum": 0.0, "maximum": 64.0 },
+            "fade_ms": { "type": "integer", "minimum": 0, "maximum": 2000 }
+          }
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "rgba": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["r", "g", "b", "a"],
+      "properties": {
+        "r": { "type": "integer", "minimum": 0, "maximum": 255 },
+        "g": { "type": "integer", "minimum": 0, "maximum": 255 },
+        "b": { "type": "integer", "minimum": 0, "maximum": 255 },
+        "a": { "type": "integer", "minimum": 0, "maximum": 255 }
+      }
+    },
+    "lines": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "length",
+        "thickness",
+        "gap",
+        "rotation_deg",
+        "color",
+        "outline_thickness",
+        "outline_color",
+        "t_shape",
+        "rounded_caps"
+      ],
+      "properties": {
+        "type": { "const": "lines" },
+        "length": { "type": "number", "minimum": 0.0, "maximum": 64.0 },
+        "thickness": { "type": "number", "minimum": 0.5, "maximum": 16.0 },
+        "gap": { "type": "number", "minimum": -8.0, "maximum": 32.0 },
+        "rotation_deg": { "type": "number", "minimum": -360.0, "maximum": 360.0 },
+        "color": { "$ref": "#/$defs/rgba" },
+        "outline_thickness": { "type": "number", "minimum": 0.0, "maximum": 8.0 },
+        "outline_color": { "$ref": "#/$defs/rgba" },
+        "t_shape": { "enum": ["never", "always", "on-fire"] },
+        "rounded_caps": { "type": "boolean" }
+      }
+    },
+    "centerDot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "radius",
+        "shape",
+        "color",
+        "outline_thickness",
+        "outline_color"
+      ],
+      "properties": {
+        "type": { "const": "center-dot" },
+        "radius": { "type": "number", "minimum": 0.0, "maximum": 64.0 },
+        "shape": { "enum": ["circle", "square", "diamond"] },
+        "color": { "$ref": "#/$defs/rgba" },
+        "outline_thickness": { "type": "number", "minimum": 0.0, "maximum": 8.0 },
+        "outline_color": { "$ref": "#/$defs/rgba" }
+      }
+    },
+    "circleRing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "radius",
+        "thickness",
+        "color",
+        "outline_thickness",
+        "outline_color",
+        "segments",
+        "arc_gap_deg",
+        "rotation_deg"
+      ],
+      "properties": {
+        "type": { "const": "circle-ring" },
+        "radius": { "type": "number", "minimum": 1.0, "maximum": 128.0 },
+        "thickness": { "type": "number", "minimum": 0.5, "maximum": 16.0 },
+        "color": { "$ref": "#/$defs/rgba" },
+        "outline_thickness": { "type": "number", "minimum": 0.0, "maximum": 8.0 },
+        "outline_color": { "$ref": "#/$defs/rgba" },
+        "segments": { "type": "integer", "minimum": 1, "maximum": 8 },
+        "arc_gap_deg": { "type": "number", "minimum": 0.0, "maximum": 180.0 },
+        "rotation_deg": { "type": "number", "minimum": -360.0, "maximum": 360.0 }
+      }
+    },
+    "brackets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "distance",
+        "arm_length",
+        "thickness",
+        "style",
+        "color",
+        "outline_thickness",
+        "outline_color"
+      ],
+      "properties": {
+        "type": { "const": "brackets" },
+        "distance": { "type": "number", "minimum": 0.0, "maximum": 100.0 },
+        "arm_length": { "type": "number", "minimum": 0.0, "maximum": 64.0 },
+        "thickness": { "type": "number", "minimum": 0.5, "maximum": 16.0 },
+        "style": { "enum": ["square-corner", "angled-chevron", "rangefinder-ticks"] },
+        "color": { "$ref": "#/$defs/rgba" },
+        "outline_thickness": { "type": "number", "minimum": 0.0, "maximum": 8.0 },
+        "outline_color": { "$ref": "#/$defs/rgba" }
+      }
+    },
+    "diagonalX": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "length",
+        "thickness",
+        "gap",
+        "color",
+        "outline_thickness",
+        "outline_color"
+      ],
+      "properties": {
+        "type": { "const": "diagonal-x" },
+        "length": { "type": "number", "minimum": 0.0, "maximum": 64.0 },
+        "thickness": { "type": "number", "minimum": 0.5, "maximum": 16.0 },
+        "gap": { "type": "number", "minimum": -8.0, "maximum": 32.0 },
+        "color": { "$ref": "#/$defs/rgba" },
+        "outline_thickness": { "type": "number", "minimum": 0.0, "maximum": 8.0 },
+        "outline_color": { "$ref": "#/$defs/rgba" }
+      }
+    },
+    "customImage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "base64_png_or_svg", "scale", "tint_color"],
+      "properties": {
+        "type": { "const": "custom-image" },
+        "base64_png_or_svg": { "type": "string", "minLength": 1, "maxLength": 1048576 },
+        "scale": { "type": "number", "minimum": 0.05, "maximum": 8.0 },
+        "tint_color": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/rgba" }
+          ]
+        }
+      }
+    }
+  }
+}

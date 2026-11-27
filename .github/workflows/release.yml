@@ -1,0 +1,101 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    name: Windows x86_64
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build
+        run: cargo build --release --locked --target x86_64-pc-windows-msvc -p xhair-app
+
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path dist | Out-Null
+          Copy-Item target/x86_64-pc-windows-msvc/release/x-hair.exe dist/
+          Copy-Item README.md, LICENSE-MIT, LICENSE-APACHE dist/
+          Compress-Archive -Path dist/* -DestinationPath x-hair-windows-x86_64.zip
+          Get-FileHash x-hair-windows-x86_64.zip -Algorithm SHA256 |
+            ForEach-Object { "$($_.Hash.ToLower())  x-hair-windows-x86_64.zip" } |
+            Set-Content x-hair-windows-x86_64.zip.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: |
+            x-hair-windows-x86_64.zip
+            x-hair-windows-x86_64.zip.sha256
+
+  linux:
+    name: Linux x86_64
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config libgtk-3-dev \
+            libayatana-appindicator3-dev libxkbcommon-dev libwayland-dev \
+            libx11-dev libxcb1-dev
+
+      - name: Build
+        run: cargo build --release --locked -p xhair-app
+
+      - name: Package
+        run: |
+          mkdir -p dist
+          cp target/release/x-hair dist/
+          cp README.md LICENSE-MIT LICENSE-APACHE dist/
+          tar -C dist -czf x-hair-linux-x86_64.tar.gz .
+          sha256sum x-hair-linux-x86_64.tar.gz > x-hair-linux-x86_64.tar.gz.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: |
+            x-hair-linux-x86_64.tar.gz
+            x-hair-linux-x86_64.tar.gz.sha256
+
+  publish:
+    name: Publish release
+    needs: [windows, linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            artifacts/x-hair-windows-x86_64.zip \
+            artifacts/x-hair-windows-x86_64.zip.sha256 \
+            artifacts/x-hair-linux-x86_64.tar.gz \
+            artifacts/x-hair-linux-x86_64.tar.gz.sha256 \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "X-Hair ${GITHUB_REF_NAME}" \
+            --generate-notes

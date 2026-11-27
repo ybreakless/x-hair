@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "apex-community-halo-ring",
+  "name": "Community Halo Ring",
+  "author": "X-Hair community",
+  "game": "apex",
+  "category": "community",
+  "tags": [
+    "community",
+    "crisp",
+    "cyan",
+    "igl"
+  ],
+  "canvas_size": 128,
+  "offset_x": 0,
+  "offset_y": 0,
+  "global_opacity": 1.0,
+  "layers": [
+    {
+      "type": "lines",
+      "length": 3.2,
+      "thickness": 1.1,
+      "gap": 1.5,
+      "rotation_deg": 0.0,
+      "color": {
+        "r": 0,
+        "g": 240,
+        "b": 255,
+        "a": 255
+      },
+      "outline_thickness": 0.0,
+      "outline_color": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 255
+      },
+      "t_shape": "never",
+      "rounded_caps": false
+    },
+    {
+      "type": "center-dot",
+      "radius": 0.9,
+      "shape": "circle",
+      "color": {
+        "r": 0,
+        "g": 240,
+        "b": 255,
+        "a": 255
+      },
+      "outline_thickness": 0.0,
+      "outline_color": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 255
+      }
+    }
+  ],
+  "bloom": null
+}

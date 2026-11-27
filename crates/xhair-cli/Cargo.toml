@@ -1,0 +1,20 @@
+[package]
+name = "xhair-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Headless validation, rendering and index-building CLI for X-Hair"
+
+[[bin]]
+name = "xhair-cli"
+path = "src/main.rs"
+
+[dependencies]
+xhair-core.workspace = true
+xhair-render.workspace = true
+xhair-community.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true

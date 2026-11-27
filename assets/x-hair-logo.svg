@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="X-Hair logo">
+  <defs>
+    <linearGradient id="x" x1="96" y1="96" x2="416" y2="416" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#x)" stroke-width="64" stroke-linecap="round">
+    <path d="M128 128L384 384"/>
+    <path d="M384 128L128 384"/>
+  </g>
+  <circle cx="256" cy="256" r="20" fill="#0b1220"/>
+  <circle cx="256" cy="256" r="10" fill="#e0f2fe"/>
+</svg>

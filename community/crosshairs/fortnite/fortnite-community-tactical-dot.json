@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "fortnite-community-tactical-dot",
+  "name": "Community Tactical Dot",
+  "author": "X-Hair community",
+  "game": "fortnite",
+  "category": "community",
+  "tags": [
+    "community",
+    "cyan",
+    "white",
+    "world-cup"
+  ],
+  "canvas_size": 128,
+  "offset_x": 0,
+  "offset_y": 0,
+  "global_opacity": 1.0,
+  "layers": [
+    {
+      "type": "lines",
+      "length": 3.0,
+      "thickness": 1.0,
+      "gap": 1.5,
+      "rotation_deg": 0.0,
+      "color": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 255
+      },
+      "outline_thickness": 0.0,
+      "outline_color": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 255
+      },
+      "t_shape": "never",
+      "rounded_caps": false
+    },
+    {
+      "type": "center-dot",
+      "radius": 0.9,
+      "shape": "circle",
+      "color": {
+        "r": 0,
+        "g": 240,
+        "b": 255,
+        "a": 255
+      },
+      "outline_thickness": 0.0,
+      "outline_color": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 255
+      }
+    }
+  ],
+  "bloom": null
+}

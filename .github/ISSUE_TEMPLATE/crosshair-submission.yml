@@ -1,0 +1,59 @@
+name: Submit a crosshair
+description: Share an X-Hair crosshair with the community catalog
+title: "[crosshair] "
+labels: ["community-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing. Crosshairs are licensed under CC0-1.0 so the catalog can
+        redistribute them. You can export a share code from X-Hair Studio → Designer → Import / export.
+  - type: input
+    id: name
+    attributes:
+      label: Crosshair name
+      placeholder: Cyan dot
+    validations:
+      required: true
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game
+      options:
+        - Valorant
+        - CS2
+        - Fortnite
+        - Apex Legends
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Author credit
+      description: The name that should appear in the catalog.
+    validations:
+      required: true
+  - type: textarea
+    id: share-code
+    attributes:
+      label: XHAIR1 share code
+      description: Paste the full code beginning with `XHAIR1:`.
+      render: text
+    validations:
+      required: true
+  - type: checkboxes
+    id: license
+    attributes:
+      label: License and safety
+      options:
+        - label: I created this crosshair and agree to license it under CC0-1.0.
+          required: true
+        - label: This submission contains no game files, executables, or third-party assets.
+          required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Local checks
+      options:
+        - label: I validated the crosshair with `cargo run -p xhair-cli -- validate`.

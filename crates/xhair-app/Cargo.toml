@@ -1,0 +1,31 @@
+[package]
+name = "xhair-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "X-Hair tray daemon and on-demand crosshair studio"
+
+[[bin]]
+name = "x-hair"
+path = "src/main.rs"
+
+[dependencies]
+xhair-core.workspace = true
+xhair-render.workspace = true
+xhair-platform.workspace = true
+xhair-community.workspace = true
+crossbeam-channel.workspace = true
+parking_lot.workspace = true
+eframe.workspace = true
+tray-icon.workspace = true
+muda.workspace = true
+fs2.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk.workspace = true
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows.workspace = true
