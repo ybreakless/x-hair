@@ -117,6 +117,99 @@ Edit any of these in **Studio → Tactical Profiles**.
 
 ---
 
+## Design your own crosshair with AI
+
+A crosshair is just a small JSON document, so you can describe the look you want to any AI
+assistant and have it generate a spec for you. No code changes are required. Treat the result as
+untrusted input: validate it locally before importing, and only paste JSON — never run commands,
+links, or files an AI suggests for this project.
+
+### 1. Paste this prompt into your AI
+
+```text
+You are an expert FPS crosshair designer. Create one X-Hair crosshair as JSON.
+
+I will paste the official JSON Schema after these instructions. Follow it exactly.
+
+Output rules:
+- Return ONLY one JSON object. No markdown fences, no commentary.
+- Include every required field and do not add fields the schema does not allow.
+- schema_version must be 1.
+- id must be lowercase kebab-case, unique, 2-64 characters.
+- Use 1-4 layers, ordered back-to-front (max 8).
+- Colors are {"r":0-255,"g":0-255,"b":0-255,"a":0-255}; use alpha 200-255 for the
+  main shape and 120-220 for a dark outline.
+- canvas_size 64-128. Keep offset_x and offset_y at 0 unless I ask otherwise.
+- global_opacity between 0.85 and 1.0.
+- Keep the center readable: gap >= 1 px, no solid blob wider than ~6 px.
+- Add a dark outline (0.5-1.5 px) or a second dark layer so the reticle works on
+  both bright and dark scenes.
+- Set "bloom": null unless I explicitly ask for fire bloom.
+- Do not invent share codes, URLs, file paths, or shell commands. JSON only.
+
+Design brief:
+- Game: [Valorant / CS2 / Fortnite / Apex / Warzone / R6 / Overwatch 2 / universal]
+- Playstyle: [e.g. precise tap-fire, aggressive SMG, sniper]
+- Shape: [e.g. small cyan dot with four short ticks, segmented ring, brackets]
+- Color: [e.g. cyan, white with black outline, magenta]
+
+Use the file community/crosshairs/valorant/valorant-community-cyan-dot.json as a
+style and formatting reference if I paste it too.
+```
+
+Then paste the contents of [`community/schema/crosshair.schema.json`](community/schema/crosshair.schema.json)
+(or the reference JSON file above) after the prompt. The schema is the source of truth for field
+names, enum values, and ranges. ADS and fire behaviour are configured in tactical profiles, not in
+the crosshair JSON, so ask the AI only for the reticle itself.
+
+### 2. Save, validate, and preview
+
+Save the AI reply exactly as-is to `my-crosshair.json`, then check it:
+
+```bash
+cargo run -p xhair-cli -- validate my-crosshair.json
+cargo run -p xhair-cli -- render-png my-crosshair.json preview.png
+```
+
+Open `preview.png`. If the validator reports an unknown field or an out-of-range number, paste the
+error back to the AI and ask for a corrected full JSON object.
+
+### 3. Import it into X-Hair
+
+Either generate a share code and paste it into **Studio → Designer → Import / export**:
+
+```bash
+cargo run -p xhair-cli -- encode my-crosshair.json
+```
+
+Or copy the file into the user crosshair directory using the `id` as the file name, then reopen
+Studio:
+
+```bash
+# Linux
+mkdir -p ~/.config/xhair/X-Hair/crosshairs
+cp my-crosshair.json ~/.config/xhair/X-Hair/crosshairs/my-crosshair.json
+```
+
+```powershell
+# Windows
+New-Item -ItemType Directory -Force "$env:APPDATA\xhair\X-Hair\crosshairs" | Out-Null
+Copy-Item my-crosshair.json "$env:APPDATA\xhair\X-Hair\crosshairs\my-crosshair.json"
+```
+
+Replace `my-crosshair` with the `id` from the JSON; the file name must match it exactly.
+
+Use **Apply** in the Library tab, or load it into the Designer to keep tuning it. To share it with
+everyone, follow [community/CONTRIBUTING.md](community/CONTRIBUTING.md).
+
+### 4. Iterate
+
+Ask follow-ups such as “make the gap 1 px larger, use a 1 px black outline, and remove the
+outer ring” and require the AI to return the complete JSON again. Small numeric changes are easier
+to review than a full redesign, and `preview.png` lets you compare versions side by side.
+
+---
+
 ## Repository layout
 
 ```
